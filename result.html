@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Result</h2>
+<p><strong>Urgency:</strong> {{ urgency|upper }}</p>
+<p>{{ explanation }}</p>
+
+{% if urgency != 'emergency' %}
+<h3>Recommended Appointment Types:</h3>
+<ul>
+    {% for opt in options %}
+    <li>{{ opt }}</li>
+    {% endfor %}
+</ul>
+
+<h3>Available Slots:</h3>
+{% for opt, slots in recommended_slots.items() %}
+<h4>{{ opt }}</h4>
+<ul>
+    {% for s in slots %}
+    <li>{{ s.when }} — {{ s.provider }}</li>
+    {% endfor %}
+</ul>
+{% endfor %}
+{% else %}
+<p><strong>Please go to the nearest emergency department immediately.</strong></p>
+{% endif %}
+
+<a href="/">Check another case</a>
+{% endblock %}

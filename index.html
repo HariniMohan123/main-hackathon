@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Symptom Form</h2>
+<form action="/triage" method="POST">
+    <label>Age: <input type="number" name="age" required></label>
+    <label>Temperature (°C): <input type="number" step="0.1" name="temperature"></label>
+    <label>Duration (days): <input type="number" name="duration"></label>
+    <label>Pregnant?
+        <select name="pregnant">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+        </select>
+    </label>
+    <fieldset>
+        <legend>Symptoms:</legend>
+        <label><input type="checkbox" name="symptoms" value="chest_pain"> Chest pain</label>
+        <label><input type="checkbox" name="symptoms" value="shortness_of_breath"> Shortness of breath</label>
+        <label><input type="checkbox" name="symptoms" value="fever"> Fever</label>
+        <label><input type="checkbox" name="symptoms" value="cough"> Cough</label>
+        <label><input type="checkbox" name="symptoms" value="severe_bleeding"> Severe bleeding</label>
+        <label><input type="checkbox" name="symptoms" value="loss_of_consciousness"> Loss of consciousness</label>
+        <label><input type="checkbox" name="symptoms" value="stroke_symptoms"> Stroke-like symptoms</label>
+        <label><input type="checkbox" name="symptoms" value="severe_abdominal_pain"> Severe abdominal pain</label>
+    </fieldset>
+    <button type="submit">Check Urgency</button>
+</form>
+{% endblock %}
